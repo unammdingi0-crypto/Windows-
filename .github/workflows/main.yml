@@ -1,0 +1,17 @@
+name: RDP
+
+on:
+  workflow_dispatch:
+
+jobs:
+  secure-rdp:
+    runs-on: windows-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Configure Windows
+        shell: pwsh
+        run: |
+          Write-Host "Windows runner started"
+          Write-Host "Runner: $env:COMPUTERNAME"
+          Write-Host "RDP configuration requires an authorized remote-access setup."
